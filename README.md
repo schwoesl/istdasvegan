@@ -13,3 +13,41 @@ A Progressive Web App (PWA) that tells you whether a food product is vegan, full
 - **Offline first:** after a one-time download of the product data, everything runs locally.
 - **Private by design:** no images or scans leave your device, and no network requests are made while scanning.
 - **Self-hostable:** shipped as a Docker image containing the app and the product data.
+
+
+## Product data
+
+The app uses the [Open Food Facts](https://world.openfoodfacts.org) product
+database, published as Parquet on
+[Hugging Face](https://huggingface.co/datasets/openfoodfacts/product-database).
+The version is pinned in `data/source.env` so builds are reproducible.
+
+### Download
+
+Requires `curl`, `sha256sum` (or `shasum` on macOS) and about 8 GB of free disk space.
+
+```bash
+./scripts/data/download.sh
+```
+
+The file is saved to `data/raw/` (not committed). Interrupted downloads resume
+on the next run; the file is verified against the pinned SHA-256.
+
+### Updating the pinned version
+
+The dataset gets new commits several times a day. To pin a newer one:
+
+1. Open the [dataset history](https://huggingface.co/datasets/openfoodfacts/product-database/commits/main)
+   and copy the full hash of the commit you want.
+2. Open the changes for that commit.
+3. Update `data/source.env`:
+   - `OFF_REV`: the full commit hash
+   - `OFF_SHA256`: the value after `oid sha256:`
+   - `OFF_SIZE`: the value after `size`
+4. Run `./scripts/data/download.sh`.
+
+### License
+
+The Open Food Facts database is available under the
+[Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/).
+Data derived from it is shared under the same license.
