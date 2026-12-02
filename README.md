@@ -33,6 +33,18 @@ Requires `curl`, `sha256sum` (or `shasum` on macOS) and about 8 GB of free disk 
 The file is saved to `data/raw/` (not committed). Interrupted downloads resume
 on the next run; the file is verified against the pinned SHA-256.
 
+### Extract
+
+Requires [DuckDB](https://duckdb.org) and the downloaded dump.
+
+```bash
+./scripts/data/extract.sh
+```
+
+Shrinks the dump to German products with a scannable barcode and the columns
+the app needs (see `scripts/data/extract.sql`). The result is saved to
+`data/build/products.parquet` (not committed).
+
 ### Updating the pinned version
 
 The dataset gets new commits several times a day. To pin a newer one:
