@@ -15,7 +15,7 @@ export function normalizeName(name: string): string {
   return name
     .normalize("NFC")
     .toLocaleLowerCase("de")
-    .replace(/[‐‑‒–—−]/g, "-")
+    .replace(/[\u2010\u2011\u2012\u2013\u2014\u2212]/g, "-")
     .replace(/\s+/g, " ")
     .trim();
 }
