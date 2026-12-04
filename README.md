@@ -15,6 +15,16 @@ A Progressive Web App (PWA) that tells you whether a food product is vegan, full
 - **Self-hostable:** shipped as a Docker image containing the app and the product data.
 
 
+## Development
+
+Requires Node.js 24 or newer. On NixOS, `nix-shell` provides all tools.
+
+```bash
+npm ci           # install dev dependencies
+npm run check    # type check, lint and tests
+npm run format   # fix formatting and safe lint issues
+```
+
 ## Product data
 
 The app uses the [Open Food Facts](https://world.openfoodfacts.org) product
