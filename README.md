@@ -55,7 +55,27 @@ Shrinks the dump to German products with a scannable barcode and the columns
 the app needs (see `scripts/data/extract.sql`). The result is saved to
 `data/build/products.parquet` (not committed).
 
-### Updating the pinned version
+### Ingredient lexicon
+
+The vegan status of single ingredients comes from the Open Food Facts
+[taxonomies](https://github.com/openfoodfacts/openfoodfacts-server/tree/main/taxonomies)
+for ingredients and additives, pinned in `data/source.env`.
+
+```bash
+./scripts/data/download-taxonomies.sh   # into data/raw/taxonomies/
+node scripts/data/build-lexicon.ts      # → data/build/lexicon.json
+```
+
+The lexicon maps every German ingredient name to its vegan status
+(yes / no / maybe / unknown), with statuses inherited from parent entries
+already resolved. The build prints problems found in the source data.
+
+To update the taxonomies, take a commit from the
+[repository history](https://github.com/openfoodfacts/openfoodfacts-server/commits/main),
+set it as `OFF_TAXONOMY_REV` and update both SHA-256 values in
+`data/source.env`.
+
+### Updating the pinned product dump
 
 The dataset gets new commits several times a day. To pin a newer one:
 
@@ -72,4 +92,5 @@ The dataset gets new commits several times a day. To pin a newer one:
 
 The Open Food Facts database is available under the
 [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/).
-Data derived from it is shared under the same license.
+The taxonomies have no explicit license; this project treats them as ODbL as
+well. Data derived from either, such as the lexicon, is shared under the ODbL.
